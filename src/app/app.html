@@ -1,0 +1,60 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" opened class="sidenav">
+    <div class="logo-section" style="padding: 16px; font-weight: bold; font-size: 1.2rem;">
+      <mat-icon color="primary" style="vertical-align: middle;">home</mat-icon>
+      Дом-Умник
+    </div>
+
+    <mat-nav-list>
+      <a mat-list-item routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Главная</span>
+      </a>
+
+      <div class="nav-section-header">ЭТАЖИ</div>
+
+      @for (floor of api.floors(); track floor.id) {
+        <a mat-list-item [routerLink]="['/floor', floor.id]" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>layers</mat-icon>
+          <span matListItemTitle>{{ floor.title }}</span>
+        </a>
+      }
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item routerLink="/addFloor" routerLinkActive="active-link" class="add-floor-nav-item">
+        <mat-icon matListItemIcon color="accent">domain_add</mat-icon>
+        <span matListItemTitle>Добавить этаж</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+
+    <div class="page-wrapper" style="position: relative; min-height: calc(100vh - 64px);">
+      @if (showFloorForm) {
+        <div class="overlay-form">
+          <mat-card class="add-card">
+            <mat-card-header>
+              <mat-card-title>Новый этаж</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <form #f="ngForm" (ngSubmit)="onAddFloor(f.value)">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Название</mat-label>
+                  <input matInput name="title" ngModel required>
+                </mat-form-field>
+                <div class="actions">
+                  <button mat-button type="button" (click)="cancel()">Отмена</button>
+                  <button mat-raised-button color="primary" type="submit" [disabled]="!f.valid">Создать</button>
+                </div>
+              </form>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      }
+
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

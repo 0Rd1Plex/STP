@@ -1,0 +1,33 @@
+<div class="form-container">
+  <mat-card class="add-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar color="accent">stairs</mat-icon>
+      <mat-card-title>Новый этаж</mat-card-title>
+      <mat-card-subtitle>Добавление нового уровня в ваш дом</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form #floorForm="ngForm" (ngSubmit)="onSave(floorForm.value)" class="vertical-form">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Название этажа</mat-label>
+          <input matInput name="title" ngModel required placeholder="Напр: Второй этаж или Мансарда">
+          <mat-icon matSuffix>edit</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Порядковый номер (этаж)</mat-label>
+          <input matInput type="number" name="level" ngModel required placeholder="Напр: 2">
+          <mat-hint>Используется для сортировки в меню</mat-hint>
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-button type="button" routerLink="/">Отмена</button>
+          <button mat-raised-button color="accent" type="submit" [disabled]="!floorForm.valid">
+            <mat-icon>save</mat-icon> Создать этаж
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

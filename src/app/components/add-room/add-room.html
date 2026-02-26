@@ -1,0 +1,56 @@
+<div class="page-wrapper">
+  <mat-card class="add-card animate-flicker">
+    <mat-card-header>
+      <mat-card-title>Добавить новую комнату</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form #roomForm="ngForm" (ngSubmit)="onSave(roomForm.value)" class="vertical-form">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Название комнаты</mat-label>
+          <input matInput name="title" ngModel required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Выберите этаж</mat-label>
+          <mat-select name="floorId" ngModel required>
+            @for (floor of api.floors(); track floor.id) {
+              <mat-option [value]="floor.id">{{ floor.title }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Категории устройств</mat-label>
+          <mat-select name="category" [(ngModel)]="selectedCategories" multiple required>
+            @for (cat of deviceCategories; track cat.name) {
+              <mat-option [value]="cat">{{ cat.name }}</mat-option>
+            }
+          </mat-select>
+          <mat-icon matSuffix>category</mat-icon>
+        </mat-form-field>
+
+        @if (selectedCategories.length > 0) {
+          <mat-form-field appearance="outline" class="full-width" class="animate-flicker">
+            <mat-label>Выберите устройства</mat-label>
+            <mat-select name="type" ngModel multiple required>
+              @for (device of availableDevices; track device) {
+                <mat-option [value]="device">{{ device }}</mat-option>
+              }
+            </mat-select>
+            <mat-icon matSuffix>settings_input_component</mat-icon>
+            <mat-hint>Выбрано категорий: {{selectedCategories.length}}</mat-hint>
+          </mat-form-field>
+        }
+
+        <div class="actions">
+          <button mat-button type="button" (click)="cancel()">Отмена</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="!roomForm.valid">
+            <mat-icon>save</mat-icon> Создать
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

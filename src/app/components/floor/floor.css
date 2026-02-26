@@ -1,0 +1,270 @@
+/* --- ОБЩИЙ КОНТЕЙНЕР --- */
+.main-content {
+  padding: 20px;
+  animation: fadeInPage 0.5s ease-out;
+}
+
+/* --- ШАПКА ЭТАЖА --- */
+.floor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.title-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.title-section h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.level-tag {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 500;
+}
+
+/* --- СЕТКА КАРТОЧЕК --- */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+  padding-bottom: 100px; /* Отступ снизу, чтобы не перекрывать FAB кнопкой */
+}
+
+/* --- СТИЛИ КАРТОЧКИ --- */
+.room-card {
+  border-radius: 20px !important;
+  border: 1px solid #f0f0f0;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  background: #ffffff;
+  position: relative;
+}
+
+.room-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Точка статуса в аватаре */
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: 15px;
+}
+
+.status-dot[data-status="Работает"] {
+  background-color: #4caf50;
+  box-shadow: 0 0 8px rgba(76, 175, 80, 0.6);
+}
+
+.status-dot[data-status="Отключено"] {
+  background-color: #f44336;
+}
+
+/* --- КОНТЕНТ КАРТОЧКИ --- */
+.device-label {
+  font-size: 0.75rem;
+  color: #9e9e9e;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 20px 0 12px 0;
+  font-weight: 700;
+}
+
+.chips-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* --- ЧИПСЫ / КНОПКИ УСТРОЙСТВ --- */
+.device-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #e0e0e0;
+  background: #fcfcfc;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.device-chip mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+/* Интерактивная кнопка (Свет, Шторы, Камера) */
+.device-chip.interactive {
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-family: inherit;
+}
+
+.device-chip.interactive:active {
+  transform: scale(0.92);
+}
+
+/* Состояние: ВЫКЛЮЧЕНО / ЗАКРЫТО (Красный) */
+.inactive-red {
+  background-color: #fff5f5 !important;
+  color: #d32f2f !important;
+  border-color: #ffcdd2 !important;
+}
+
+/* Состояние: ВКЛЮЧЕНО / ОТКРЫТО (Зеленый) */
+.active-green {
+  background-color: #f1fbf2 !important;
+  color: #2e7d32 !important;
+  border-color: #c8e6c9 !important;
+  box-shadow: 0 3px 6px rgba(76, 175, 80, 0.1);
+}
+
+/* Обычный стиль для датчиков (не кликабельных) */
+.default-style {
+  background: #f5f5f5;
+  color: #616161;
+  border-color: #eeeeee;
+}
+
+/* --- КНОПКА УДАЛЕНИЯ ЭТАЖА (FAB) --- */
+.fab-delete-floor {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 100;
+  box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.fab-delete-floor:hover {
+  transform: scale(1.1) rotate(5deg);
+  background-color: #d32f2f !important;
+}
+
+/* --- АНИМАЦИИ --- */
+@keyframes fadeInPage {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInCard {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.room-card {
+  animation: fadeInCard 0.4s ease-out forwards;
+}
+
+/* Специальная пульсация для включенной камеры */
+.active-green mat-icon {
+  animation: subtlePulse 2s infinite ease-in-out;
+}
+
+@keyframes subtlePulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+.dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.sensor-display {
+  text-align: center;
+  padding: 30px 0;
+}
+
+.sensor-value {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #3f51b5;
+  line-height: 1;
+}
+
+.sensor-unit {
+  font-size: 1.8rem;
+  vertical-align: top;
+  margin-left: 5px;
+  color: #7986cb;
+}
+
+.sensor-hint {
+  color: #888;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.floor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid #e0e0e0; }
+.title-section { display: flex; align-items: center; gap: 15px; }
+.level-tag { background: rgba(0,0,0,0.05); padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; color: #666; }
+.rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; padding-bottom: 100px; }
+.room-card { border-radius: 20px !important; border: 1px solid #f0f0f0; transition: all 0.3s ease; background: #fff; }
+.room-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
+.status-dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 15px; }
+.status-dot[data-status="Работает"] { background: #4caf50; box-shadow: 0 0 8px rgba(76,175,80,0.4); }
+.device-label { font-size: 0.75rem; color: #999; text-transform: uppercase; margin: 20px 0 10px; font-weight: 700; }
+.chips-container { display: flex; flex-wrap: wrap; gap: 8px; }
+.device-chip { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; border: 1px solid #e0e0e0; background: #fcfcfc; transition: all 0.2s; }
+.device-chip mat-icon { font-size: 18px; width: 18px; height: 18px; }
+.device-chip.interactive { cursor: pointer; border: 1px solid transparent; font-family: inherit; }
+.device-chip.interactive:active { transform: scale(0.95); }
+.inactive-red { background: #fff5f5 !important; color: #d32f2f !important; border-color: #ffcdd2 !important; }
+.active-green { background: #f1fbf2 !important; color: #2e7d32 !important; border-color: #c8e6c9 !important; }
+.sensor-style { background: #e3f2fd !important; color: #1976d2 !important; border-color: #bbdefb !important; }
+.fab-delete-floor { position: fixed; bottom: 30px; right: 30px; z-index: 100; }
+
+.room-card {
+  position: relative; /* Чтобы кнопка позиционировалась относительно карточки */
+}
+
+.edit-icon-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: #757575;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.edit-icon-btn:hover {
+  color: #3f51b5; /* Цвет индиго при наведении */
+  transform: scale(1.1);
+}
+
+/* Настройка заголовка, чтобы текст не налезал на кнопку */
+mat-card-header {
+  padding-right: 40px;
+}
+
+.sensor-style {
+  display: flex !important;
+  background: #e3f2fd !important;
+  color: #1976d2 !important;
+  border-color: #bbdefb !important;
+  visibility: visible !important;
+}

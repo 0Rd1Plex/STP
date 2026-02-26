@@ -1,0 +1,95 @@
+<div class="main-content" *ngIf="currentFloor() as floor">
+  <header class="floor-header">
+    <div class="title-section">
+      <h1>{{ floor.title }}</h1>
+      <span class="level-tag">Уровень {{ floor.level }}</span>
+    </div>
+    <button mat-raised-button color="primary" routerLink="/addRoom">
+      <mat-icon>add</mat-icon> Добавить комнату
+    </button>
+  </header>
+
+  <div class="rooms-grid">
+    @for (room of floorRooms(); track room.id) {
+      <mat-card class="room-card">
+        <mat-card-header>
+          <div mat-card-avatar class="status-dot" [attr.data-status]="room.status"></div>
+          <mat-card-title>{{ room.title }}</mat-card-title>
+          <mat-card-subtitle>{{ room.category }}</mat-card-subtitle>
+
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="device-label">Управление и мониторинг:</div>
+          <div class="chips-container">
+            @for (device of getDeviceList(room.type); track device) {
+
+              @if (device === 'Свет' || device === 'Шторы' || device === 'Камера') {
+                <button class="device-chip interactive"
+                        [class.active-green]="isDeviceActive(room.id, device)"
+                        [class.inactive-red]="!isDeviceActive(room.id, device)"
+                        (click)="toggleDevice(room.id, device)">
+                  <mat-icon>{{ getDeviceIcon(device) }}</mat-icon>
+                  {{ getDeviceStatusText(room.id, device) }}
+                </button>
+              }
+
+              @else if (device.toLowerCase().includes('датчик')) {
+                <button class="device-chip interactive sensor-style" (click)="openSensor(device)">
+                  <mat-icon>{{ getDeviceIcon(device) }}</mat-icon>
+                  {{ device }}
+                </button>
+              }
+
+              @else {
+                <span class="device-chip default-style">
+                  <mat-icon>{{ getDeviceIcon(device) }}</mat-icon>
+                  {{ device }}
+                </span>
+              }
+            }
+          </div>
+        </mat-card-content>
+
+        <br>
+        <mat-divider></mat-divider>
+        <mat-card-actions align="end">
+          <button mat-icon-button color="primary" [routerLink]="['/editRoom', room.id]" matTooltip="Редактировать">
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <button mat-icon-button color="warn" (click)="deleteRoom(room.id)" matTooltip="Удалить систему">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+
+  <button mat-fab color="warn" class="fab-delete-floor" (click)="api.deleteFloor(floor.id)" matTooltip="Удалить этаж полностью">
+    <mat-icon>delete_forever</mat-icon>
+  </button>
+</div>
+
+<ng-template #sensorDialog>
+  <h2 mat-dialog-title class="dialog-title">
+    <mat-icon color="primary">{{ getDeviceIcon(activeSensor.name) }}</mat-icon>
+    {{ activeSensor.name }}
+  </h2>
+
+  <mat-dialog-content>
+    <div class="sensor-display">
+      <div class="sensor-value">
+        {{ activeSensor.value }}<span class="sensor-unit">{{ activeSensor.unit }}</span>
+      </div>
+      <p class="sensor-hint">Данные обновлены в реальном времени</p>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Закрыть</button>
+    <button mat-raised-button color="primary" (click)="generateRandomValue()">
+      <mat-icon>refresh</mat-icon> Обновить
+    </button>
+  </mat-dialog-actions>
+</ng-template>

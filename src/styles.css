@@ -1,0 +1,26 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background-color: #f0f2f5; /* Светлый фон для всего приложения */
+  color: #333;
+}
+
+/* Главный контейнер, который держит всё по центру */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;    /* Центрирование */
+  padding: 40px 20px;
+  min-height: calc(100vh - 64px);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* Общие стили для заголовков */
+h1 {
+  font-weight: 300;
+  font-size: 2.5rem;
+  margin: 0;
+}
